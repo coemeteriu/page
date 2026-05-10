@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Download - Pokémon Azul PT-BR</title>
+    <meta
+      name="description"
+      content="Baixe Pokémon Azul PT-BR para PC ou Android. Links do jogo, JoiPlay, plugin RPG Maker XP e opção de doação via Pix."
+    />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #dbeafe 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+        color: #1f2937;
+      }
+      .sticky-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 9999; }
+      .navbar {
+        display: flex; align-items: center; justify-content: flex-end;
+        padding: 12px 24px; background: #fff; border-bottom: 1px solid #e5e7eb;
+        box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      }
+      .nav-links { display: flex; gap: 12px; align-items: center; }
+      .nav-link {
+        color: #374151; text-decoration: none; font-size: 14px; font-weight: 500;
+        padding: 8px 16px; transition: all 0.15s; border-radius: 8px;
+      }
+      .nav-link:hover, .nav-link.active { color: #2563eb; background: #f3f4f6; }
+      .nav-text-short { display: none; }
+      .nav-btn {
+        color: #fff; text-decoration: none; font-size: 14px; font-weight: 600;
+        padding: 8px 20px; border-radius: 9999px; transition: background 0.15s;
+      }
+      .nav-btn-download { background: #2563eb; }
+      .nav-btn-download:hover { background: #1d4ed8; }
+      .main-content { padding: 110px 20px 48px; }
+      .page-shell { max-width: 1100px; margin: 0 auto; }
+      
+      .hero-card, .section-card {
+        background: rgb(255 255 255 / 0.82);
+        border: 1px solid rgb(255 255 255 / 0.65);
+        border-radius: 24px;
+        box-shadow: 0 20px 40px rgb(30 41 59 / 0.08);
+        backdrop-filter: blur(8px);
+        padding: 32px; margin-bottom: 24px;
+      }
+      
+      .hero-card { text-align: center; padding: 40px; }
+      .hero-card h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); color: #111827; margin-bottom: 14px; }
+      .hero-card p { color: #4b5563; max-width: 800px; margin: 0 auto; line-height: 1.8; }
+      
+      /* Improved Support Card */
+      .support-card {
+        border: 2px solid rgba(37, 99, 235, 0.2);
+        background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(239, 246, 255, 0.9));
+        position: relative; overflow: hidden;
+      }
+      .support-card::before {
+        content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #2563eb;
+      }
+      .support-card h2 { font-size: 1.8rem; color: #1e3a8a; margin-bottom: 12px; text-align: center; }
+      .support-card > p { text-align: center; margin-bottom: 24px; color: #374151; }
+
+      .donation-grid { display: grid; grid-template-columns: 1fr 320px; gap: 32px; align-items: center; }
+      .donation-text p { margin-bottom: 16px; line-height: 1.7; }
+      .pix-qr {
+        width: 100%; background: #fff; padding: 16px; border-radius: 20px;
+        border: 2px solid #e5e7eb; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      }
+      .pix-copy-wrap { margin-top: 16px; display: flex; justify-content: center; }
+      
+      /* Timer Section */
+      .timer-card {
+        text-align: center; padding: 40px; background: rgba(255, 255, 255, 0.6);
+        border: 2px dashed rgba(37, 99, 235, 0.3); border-radius: 24px; margin-bottom: 24px;
+      }
+      .timer-circle {
+        width: 80px; height: 80px; margin: 0 auto 16px; display: flex;
+        align-items: center; justify-content: center; font-size: 24px;
+        font-weight: 700; color: #2563eb; position: relative;
+      }
+      .timer-circle::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 6px solid #e5e7eb;
+        border-top-color: #2563eb;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      /* Download Grid */
+      .download-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .download-card {
+        background: #fff; border: 1px solid #e5e7eb; border-radius: 20px;
+        padding: 24px; box-shadow: 0 10px 24px rgba(0,0,0,0.04); text-align: center;
+      }
+      .download-card h3 { margin-bottom: 12px; color: #111827; }
+      .download-card ul { padding-left: 20px; margin-top: 16px; margin-bottom: 18px; text-align: left; font-size: 14px; }
+      .download-button {
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 12px 24px; border-radius: 9999px; text-decoration: none;
+        font-weight: 700; font-size: 14px; transition: all 0.2s; border: none; cursor: pointer;
+      }
+      .download-button.primary { background: #2563eb; color: #fff; }
+      .download-button.secondary { background: #f3f4f6; color: #374151; }
+      .download-button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+      .download-button.pix-copy { background: #16a34a; color: #fff; }
+
+      #download-section {
+        opacity: 0; transform: translateY(20px); transition: all 0.5s ease;
+      }
+      #download-section.visible { opacity: 1; transform: translateY(0); display: block !important; }
+
+      @media (max-width: 768px) {
+        .nav-text-full { display: none; }
+        .nav-text-short { display: inline; }
+        .donation-grid, .download-grid { grid-template-columns: 1fr; }
+        .main-content { padding-top: 80px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sticky-nav">
+      <nav class="navbar">
+        <div class="nav-links">
+          <a href="./index.html" class="nav-link">Início</a>
+          <a href="./tutorial.html" class="nav-link">
+            <span class="nav-text-full">Como Instalar</span>
+            <span class="nav-text-short">Tutorial</span>
+          </a>
+          <a href="./wiki.html" class="nav-link">Wiki</a>
+          <a href="./download.html" class="nav-btn nav-btn-download">Download</a>
+        </div>
+      </nav>
+    </div>
+
+    <main class="main-content">
+      <div class="page-shell">
+        <!-- 1. Header -->
+        <section class="hero-card">
+          <h1>Download de Pokémon Azul PT-BR</h1>
+          <p>Sua jornada em Kanto começa aqui. Considere apoiar o projeto enquanto preparamos seus links de download.</p>
+        </section>
+
+        <!-- 2. Support Section (Visible First) -->
+        <section class="section-card support-card">
+          <h2>Pague um Café para o Dev! ☕</h2>
+          <p>Traduzir e manter o <strong>Pokémon Azul</strong> consome muito <strong>PP</strong>! Que tal ajudar o desenvolvedor a recuperar as energias? Sua doação é o "Ether" que mantém o projeto vivo.</p>
+          <div class="donation-grid">
+            <div class="donation-text">
+              <p>Qualquer valor é super bem-vindo e ajuda a pagar os custos do servidor e, claro, aquele cafézinho pra aguentar as noites de código e tradução.</p>
+              <p><strong>Por que apoiar?</strong><br>
+              ✅ Mantém o site sem anúncios chatos.<br>
+              ✅ Garante que as atualizações cheguem mais rápido.<br>
+              ✅ Deixa o desenvolvedor com o "Happiness" no máximo! 😊</p>
+            </div>
+            <div class="donation-media">
+              <img class="pix-qr" src="/pix-qr.png.png" alt="QR Code Pix" />
+              <div class="pix-copy-wrap">
+                <button class="download-button pix-copy" id="copyPixButton">Copiar Chave Pix 📋</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Timer Section -->
+        <div id="timer-container" class="timer-card">
+          <div class="timer-circle"><span id="timer-seconds">30</span></div>
+          <p id="timer-message">Aguarde 30 segundos para liberar os links de download...</p>
+        </div>
+
+        <!-- 4. Download Section (Hidden initially) -->
+        <div id="download-section" style="display: none;">
+          <section class="section-card" style="text-align: center;">
+            <h2>Arquivos de Download</h2>
+            <p style="margin-bottom: 24px; color: #4b5563; max-width: 800px; margin-left: auto; margin-right: auto;">
+              Escolha a plataforma desejada e use os links abaixo. Se for jogar no Android, recomendamos seguir o tutorial completo antes de abrir o jogo no JoiPlay.
+            </p>
+            <div class="download-grid">
+              <article class="download-card">
+                <h3>Para PC</h3>
+                <p>Baixe o jogo, extraia a pasta e execute o arquivo do jogo normalmente no Windows.</p>
+                <ul>
+                  <li>Extraia o arquivo completo antes de abrir.</li>
+                  <li>O jogo possui executável próprio para rodar no PC.</li>
+                </ul>
+                <a class="download-button primary" href="https://github.com/coemeteriu/PAPTBR/archive/refs/heads/Pokemon-Anil-PT-BR.zip">Baixar jogo</a>
+              </article>
+              <article class="download-card">
+                <h3>Para Android</h3>
+                <p>Instale o JoiPlay, adicione o plugin de RPG Maker XP e depois baixe o jogo para abrir pelo aplicativo.</p>
+                <ul>
+                  <li>Use as versões mais recentes do JoiPlay e do plugin.</li>
+                  <li>Extraia a pasta do jogo antes de selecioná-la no app.</li>
+                </ul>
+                <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+                  <a class="download-button secondary" href="https://mega.nz/file/br4nwQ4b#rAPGU8CikRV9_aSeO88lmIzfpKRPcSWBdZP-Dka_xCQ">JoiPlay</a>
+                  <a class="download-button secondary" href="https://mega.nz/file/W6YGSICD#6STWXjcEBdg31MNdvAstIz_4PjFAbKPR1R8DNGSbOlk">Plugin XP</a>
+                  <a class="download-button primary" href="https://github.com/coemeteriu/PAPTBR/archive/refs/heads/Pokemon-Anil-PT-BR.zip">Jogo</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-card" style="text-align: center;">
+            <h2>Precisa de ajuda?</h2>
+            <p>Se tiver dúvidas sobre a instalação, confira nosso guia detalhado.</p>
+            <a class="download-button secondary" href="/tutorial.html">Abrir Tutorial</a>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // 1. Pix Copy Logic
+      const pixKey = '00020126580014br.gov.bcb.pix013625d01c0d-8237-4f28-bd60-299ab1ae672e27600016BR.COM.PAGSEGURO0136A7BAC62F-B992-41A9-BD35-D3EBC94E6C5E5204569753039865802BR5925WALLACE SARDINHA DA SILVA6011Teresopolis62290525PAGS0000000002602251435126304714D';
+      document.getElementById('copyPixButton').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pixKey);
+          const btn = document.getElementById('copyPixButton');
+          btn.textContent = 'Copiado!';
+          btn.style.background = '#059669';
+          setTimeout(() => { btn.textContent = 'Copiar Chave Pix'; btn.style.background = '#16a34a'; }, 2000);
+        } catch (e) { alert('Erro ao copiar!'); }
+      });
+
+      // 2. Timer Logic
+      let seconds = 30;
+      const timerSpan = document.getElementById('timer-seconds');
+      const timerContainer = document.getElementById('timer-container');
+      const downloadSection = document.getElementById('download-section');
+      const timerMessage = document.getElementById('timer-message');
+
+      const countdown = setInterval(() => {
+        seconds--;
+        timerSpan.textContent = seconds;
+        
+        if (seconds <= 0) {
+          clearInterval(countdown);
+          timerContainer.style.display = 'none';
+          downloadSection.style.display = 'block';
+          setTimeout(() => downloadSection.classList.add('visible'), 50);
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>

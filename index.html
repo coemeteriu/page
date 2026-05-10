@@ -1,0 +1,1561 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/assets/logo-b3xekewz-B3xeKEwZ.png" />
+    <style>
+      /* Base visibility and reveal animation */
+      #root { 
+        opacity: 0; 
+        visibility: hidden;
+        transition: opacity 0.6s ease-out;
+      }
+      
+      body.ready #root {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* Hide download buttons at the top for Funnel effect */
+      .navbar .nav-btn-download,
+      header .nav-btn-download,
+      #root header a[href*="download"],
+      #root .hero a[href*="download"],
+      #root a[href*="baixar"],
+      #root .hero-actions a,
+      #root .download-btn {
+        display: none !important;
+      }
+      
+      /* Ensure logos are visible */
+      img[src*="logo"], img[alt*="logo" i] { visibility: visible !important; opacity: 1 !important; }
+      
+      /* Sticky Navigation - Always Visible */
+      .sticky-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 9999;
+        background: #fff;
+        border-bottom: 1px solid #e5e7eb;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      }
+      
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 12px 24px;
+        min-height: 70px;
+      }
+
+      .nav-logo {
+        height: 40px;
+        width: auto;
+      }
+      
+      .nav-links {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      /* Injected Styles */
+      #game-carousel { width: 100%; padding: 60px 0; background: transparent; }
+      .carousel-grid { width: 85%; max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+      .carousel-thumb { display: block; padding: 0; border: none; background: transparent; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.25); cursor: pointer; }
+      .carousel-thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.2s ease; }
+      .carousel-thumb:hover img { transform: scale(1.03); }
+      .carousel-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 24px; }
+      .carousel-lightbox.open { display: flex; }
+      .carousel-lightbox-img { max-width: min(1100px, 95vw); max-height: 85vh; border-radius: 16px; box-shadow: 0 18px 60px rgba(0,0,0,0.45); }
+      .carousel-lightbox-close { position: fixed; top: 30px; right: 30px; width: 40px; height: 40px; border-radius: 999px; border: none; background: rgba(255,255,255,0.2); color: #fff; font-size: 28px; cursor: pointer; }
+      
+      #features-image-carousel { width: 100%; padding: 10px 0 0; position: relative; }
+      .features-carousel-container { position: relative; width: 85%; max-width: 1000px; margin: 0 auto; border-radius: 20px; overflow-x: auto; box-shadow: 0 12px 40px rgba(0,0,0,0.35); background: #000; display: flex; scroll-snap-type: x mandatory; scrollbar-width: none; }
+      .features-carousel-container::-webkit-scrollbar { display: none; }
+      .features-carousel-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 999px; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; border: none; }
+      .features-carousel-prev { left: 6%; }
+      .features-carousel-next { right: 6%; }
+      .features-carousel-img { width: 100%; height: 100%; object-fit: contain; flex: 0 0 100%; scroll-snap-align: start; }
+      .features-carousel-hint { text-align: center; font-size: 14px; color: #6b7280; margin-bottom: 12px; }
+
+      .home-info-card { background: rgb(255 255 255 / 0.86); border-radius: 24px; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); padding: 42px; margin: 0 auto; max-width: 960px; text-align: center; color: #1f2937; }
+      .update-badge { display: inline-block; padding: 6px 16px; border-radius: 99px; background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; font-size: 0.85rem; font-weight: 700; margin-bottom: 20px; animation: pulse 2s infinite; }
+      @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.05); opacity: 0.8; } 100% { transform: scale(1); opacity: 1; } }
+
+      .nav-link { color: #374151; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 16px; transition: all 0.15s; border-radius: 8px; }
+      .nav-link:hover { color: #2563eb; background: #f3f4f6; }
+      .nav-link.active { color: #2563eb; background: #eff6ff; }
+      .nav-text-short { display: none; }
+      
+      @media (max-width: 768px) {
+        .navbar { padding: 10px 16px; }
+        .nav-links { gap: 8px; }
+        .nav-link { padding: 6px 12px; font-size: 12px; }
+        .nav-text-full { display: none; }
+        .nav-text-short { display: inline; }
+      }
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokémon Azul PT-BR - A Experiência Definitiva de Kanto em Português</title>
+    <meta name="description" content="Explore Kanto como nunca antes! Pokémon Azul totalmente traduzido para PT-BR com mais de 1.000 Pokémon, gráficos da 5ª geração e conteúdo épico. Baixe grátis agora!" />
+    <meta property="og:title" content="Pokémon Azul PT-BR - Kanto 100% em Português" />
+    <meta property="og:description" content="Reviva a jornada por Kanto com gráficos modernos, mais de 1.000 Pokémon e tradução completa em Português do Brasil. Baixe grátis!" />
+    <meta property="og:image" content="./title.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pokémon Azul PT-BR - Kanto 100% em Português" />
+    <meta name="twitter:description" content="A experiência definitiva de Pokémon, agora em Português do Brasil!" />
+    <meta name="twitter:image" content="./title.png" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6758014282554686" crossorigin="anonymous"></script>
+    <link rel="prefetch" href="/assets/tutorial-Dszx3M0Y.html">
+    <link rel="prefetch" href="/assets/info-H2V301zK.html">
+    <script type="module" crossorigin src="./assets/index-CpNfplAK.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BGYtumuU.css">
+  </head>
+  <body>
+    <div class="sticky-nav" id="stickyNav">
+      <nav class="navbar">
+        <a href="./index.html">
+          <img src="./images/logo.png" alt="Pokémon Azul" class="nav-logo">
+        </a>
+        <div class="nav-links">
+          <a href="./index.html" class="nav-link active">Início</a>
+          <a href="./tutorial.html" class="nav-link">
+            <span class="nav-text-full">Como Instalar</span>
+            <span class="nav-text-short">Tutorial</span>
+          </a>
+          <a href="./wiki.html" class="nav-link">Wiki</a>
+        </div>
+      </nav>
+    </div>
+    <div id="root"></div>gin="anonymous"></script>
+
+
+    <link rel="prefetch" href="/assets/tutorial-Dszx3M0Y.html">
+    <link rel="prefetch" href="/assets/info-H2V301zK.html">
+    <script type="module" crossorigin src="./assets/index-CpNfplAK.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BGYtumuU.css">
+  </head>
+  <body>
+    <!-- Sticky Navigation -->
+    <div class="sticky-nav" id="stickyNav">
+      <nav class="navbar">
+        <div class="nav-links">
+          <a href="./index.html" class="nav-link active">Início</a>
+          <a href="./tutorial.html" class="nav-link">
+            <span class="nav-text-full">Como Instalar</span>
+            <span class="nav-text-short">Tutorial</span>
+          </a>
+          <a href="./wiki.html" class="nav-link">Wiki</a>
+        </div>
+      </nav>
+    </div>
+
+    <div id="root"></div>
+
+    <!-- Dynamic Content Injection Script -->
+    <script>
+      function waitForReactContent() {
+        return new Promise((resolve) => {
+          let attempts = 0;
+          const maxAttempts = 50;
+          
+          const checkContent = () => {
+            const root = document.getElementById('root');
+            
+            if (root && root.children.length > 0) {
+              setTimeout(() => {
+                resolve();
+              }, 1000);
+              return;
+            }
+            
+            attempts++;
+            if (attempts < maxAttempts) {
+              setTimeout(checkContent, 100);
+            } else {
+              resolve();
+            }
+          };
+          
+          checkContent();
+        });
+      }
+
+      function createCarousel(basePath) {
+        const base = basePath || './';
+        const carousel = document.createElement('div');
+        carousel.id = 'game-carousel';
+        carousel.innerHTML = `
+          <div class="carousel-grid">
+            <button class="carousel-thumb" type="button"><img src="${base}carrossel/1-1.jpeg" alt="Screenshot 1"></button>
+            <button class="carousel-thumb" type="button"><img src="${base}carrossel/1-2.jpeg" alt="Screenshot 2"></button>
+            <button class="carousel-thumb" type="button"><img src="${base}carrossel/1-3.jpeg" alt="Screenshot 3"></button>
+            <button class="carousel-thumb" type="button"><img src="${base}carrossel/1-4.jpeg" alt="Screenshot 4"></button>
+            <button class="carousel-thumb" type="button"><img src="${base}carrossel/1-5.jpeg" alt="Screenshot 5"></button>
+            <button class="carousel-thumb" type="button"><img src="${base}carrossel/1-6.jpeg" alt="Screenshot 6"></button>
+            <button class="carousel-thumb" type="button"><img src="${base}carrossel/1-7.jpeg" alt="Screenshot 7"></button>
+            <button class="carousel-thumb" type="button"><img src="${base}carrossel/1-8.jpeg" alt="Screenshot 8"></button>
+            <button class="carousel-thumb" type="button"><img src="${base}carrossel/1-9.jpeg" alt="Screenshot 9"></button>
+            <button class="carousel-thumb" type="button"><img src="${base}carrossel/1-10.jpeg" alt="Screenshot 10"></button>
+            <button class="carousel-thumb" type="button"><img src="${base}carrossel/1-11.jpeg" alt="Screenshot 11"></button>
+            <button class="carousel-thumb" type="button"><img src="${base}carrossel/1-12.jpeg" alt="Screenshot 12"></button>
+          </div>
+          <div class="carousel-lightbox" role="dialog" aria-hidden="true">
+            <button class="carousel-lightbox-close" type="button" aria-label="Fechar">×</button>
+            <img class="carousel-lightbox-img" src="" alt="">
+          </div>
+        `;
+        return carousel;
+      }
+
+      function createDiscordImageLink(basePath) {
+        const base = basePath || './';
+        const wrapper = document.createElement('div');
+        wrapper.id = 'discord-inline';
+        wrapper.innerHTML = `
+          <a href="https://discord.gg/SZtS8U8c" target="_blank" aria-label="Discord">
+            <img src="${base}images/discord.png" alt="Discord">
+          </a>
+        `;
+        return wrapper;
+      }
+
+      function updateLogoImage(basePath) {
+        const base = basePath || './';
+        const logoImages = document.querySelectorAll('img[src*="logo"], img[alt*="logo" i]');
+        logoImages.forEach((img) => {
+          img.src = `${base}images/logo.png`;
+          img.style.visibility = "visible";
+        });
+      }
+
+      function syncCarouselSize(container, images) {
+        if (!container || !images || images.length === 0) return;
+        const baseImage = images[0];
+        const apply = () => {
+          if (!baseImage.naturalWidth || !baseImage.naturalHeight) return;
+          const width = container.clientWidth;
+          if (!width) return;
+          const height = Math.round(width * (baseImage.naturalHeight / baseImage.naturalWidth));
+          container.style.height = `${height}px`;
+        };
+        if (baseImage.complete) {
+          apply();
+        } else {
+          baseImage.addEventListener('load', apply, { once: true });
+        }
+        window.addEventListener('resize', apply);
+      }
+
+      function setupCarouselGrid(carousel) {
+        if (!carousel) return;
+        const lightbox = carousel.querySelector('.carousel-lightbox');
+        const lightboxImg = carousel.querySelector('.carousel-lightbox-img');
+        const closeBtn = carousel.querySelector('.carousel-lightbox-close');
+        if (!lightbox || !lightboxImg || !closeBtn) return;
+        const open = (src, alt) => {
+          lightboxImg.src = src;
+          lightboxImg.alt = alt || '';
+          lightbox.setAttribute('aria-hidden', 'false');
+          lightbox.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        };
+        const close = () => {
+          lightbox.classList.remove('open');
+          lightbox.setAttribute('aria-hidden', 'true');
+          lightboxImg.src = '';
+          lightboxImg.alt = '';
+          document.body.style.overflow = '';
+        };
+        carousel.querySelectorAll('.carousel-thumb img').forEach((img) => {
+          img.addEventListener('click', () => open(img.src, img.alt));
+        });
+        closeBtn.addEventListener('click', close);
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) close();
+        });
+      }
+
+      function hideModosSection() {
+        const modos = document.getElementById('modos');
+        if (modos) {
+          modos.style.display = 'none';
+        }
+      }
+
+      function addTutorialNavLink() {
+        const checkNav = setInterval(() => {
+          const nav = document.querySelector('nav');
+          if (nav) {
+            clearInterval(checkNav);
+            const links = nav.querySelectorAll('a');
+            let hasTutorial = false;
+            links.forEach(link => {
+              if (link.href.includes('tutorial') || link.textContent.includes('Como Instalar')) {
+                hasTutorial = true;
+              }
+            });
+            if (!hasTutorial) {
+              const tutorialLink = document.createElement('a');
+              tutorialLink.href = '/tutorial.html';
+              tutorialLink.textContent = 'Como Instalar';
+              tutorialLink.style.cssText = 'color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 20px; background: #7c3aed; border-radius: 9999px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);';
+              const navUl = nav.querySelector('ul');
+              if (navUl) {
+                const li = document.createElement('li');
+                li.appendChild(tutorialLink);
+                navUl.appendChild(li);
+              } else {
+                const navDiv = nav.querySelector('div');
+                if (navDiv) {
+                  navDiv.appendChild(tutorialLink);
+                } else {
+                  nav.appendChild(tutorialLink);
+                }
+              }
+            }
+          }
+        }, 500);
+        setTimeout(() => clearInterval(checkNav), 10000);
+      }
+
+      function reduceLargePaddings() {
+        const root = document.getElementById('root');
+        if (!root) return;
+        const features = document.getElementById('features');
+        if (features) {
+          features.style.paddingTop = '15px';
+          features.style.paddingBottom = '15px';
+        }
+        const sobre = document.getElementById('sobre');
+        if (sobre) {
+          sobre.style.paddingTop = '15px';
+          sobre.style.paddingBottom = '15px';
+        }
+        const sections = Array.from(root.querySelectorAll('section,div'));
+        sections.forEach((el) => {
+          const styles = window.getComputedStyle(el);
+          const pt = parseFloat(styles.paddingTop || '0');
+          const pb = parseFloat(styles.paddingBottom || '0');
+          if (pt >= 80) el.style.paddingTop = '30px';
+          if (pb >= 80) el.style.paddingBottom = '30px';
+        });
+      }
+
+      function replaceSobreSection() {
+        const sobre = document.getElementById('sobre');
+        if (!sobre) return;
+
+        sobre.innerHTML = `
+          <article class="home-info-card update-announcement">
+            <div class="update-badge">🎮 NOVA VERSÃO</div>
+            <h1>Mecânicas Exclusivas</h1>
+            <p class="subtitle">Features que você não encontra em nenhum outro fangame — tudo desenvolvido do zero sobre o Pokémon Essentials.</p>
+
+            <!-- SISTEMA DE REVANCHE -->
+            <div class="mechanic-section">
+              <div class="mechanic-header">
+                <span class="mechanic-icon">🧠</span>
+                <div>
+                  <h2>Treinadores com Memória — Sistema de Revanche</h2>
+                  <p class="mechanic-tagline">A mecânica mais especial do Pokémon Azul. <strong>Todos os treinadores de rota lembram de você.</strong></p>
+                </div>
+              </div>
+              <div class="mechanic-body">
+                <p>Ao derrotar qualquer treinador NPC, o jogo registra qual foi seu Pokémon principal, se você tinha parceiro cooperativo, e o histórico de revanches. Na próxima vez que falar com aquele treinador, ele <strong>reage especificamente à sua última batalha</strong>:</p>
+                <div class="quote-block">
+                  <p><em>"Ainda me lembro do seu <strong>{Pokémon}</strong>... Vamos de novo?"</em></p>
+                  <p><em>"Dessa vez vim preparado para esse seu <strong>{Pokémon}</strong>!"</em></p>
+                  <p><em>"Seu <strong>{Pokémon}</strong> me tirou o sono. Hoje eu durmo tranquilo!"</em></p>
+                </div>
+                <p>São mais de <strong>1.400 falas únicas</strong> com personalidade — cada treinador reage diferente dependendo do contexto:</p>
+                <div class="mechanic-table-wrapper">
+                  <table class="mechanic-table">
+                    <thead><tr><th>Situação</th><th>O treinador diz...</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Revanche solo</strong></td><td>Provoca com o nome do seu Pokémon, jura vingança</td></tr>
+                      <tr><td><strong>Coop aceito</strong></td><td>Zoação com o parceiro, "dois contra um ainda vou vencer"</td></tr>
+                      <tr><td><strong>Coop recusado</strong></td><td>"Nem seu parceiro acreditou em você... sábio"</td></tr>
+                      <tr><td><strong>Cooldown ativo</strong></td><td>"Meus Pokémon precisam descansar. Volte depois!"</td></tr>
+                      <tr><td><strong>Drop de item</strong></td><td>"Você lutou bem. Tome isso antes que eu mude de ideia!"</td></tr>
+                      <tr><td><strong>Presente de NPC</strong></td><td>Desde insultos bem-humorados até falas épicas para itens lendários</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="info-pill">⏱️ Cooldown de 1 hora real entre revanches — balão piscante <code>!!</code> indica disponibilidade</div>
+              </div>
+            </div>
+
+            <!-- TREINADORES QUE EVOLUEM -->
+            <div class="mechanic-section">
+              <div class="mechanic-header">
+                <span class="mechanic-icon">📈</span>
+                <div>
+                  <h2>Treinadores que Evoluem com Você</h2>
+                  <p class="mechanic-tagline">Os NPCs não ficam parados enquanto você cresce.</p>
+                </div>
+              </div>
+              <div class="mechanic-body">
+                <p>A cada revanche vencida, os treinadores podem ficar mais fortes:</p>
+                <div class="mechanic-table-wrapper">
+                  <table class="mechanic-table">
+                    <thead><tr><th>Evento</th><th>Chance</th><th>O que acontece</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>+1 Nível</strong> no time</td><td>30%</td><td>Todos os Pokémon sobem 1 nível</td></tr>
+                      <tr><td><strong>+5 Níveis</strong> de uma vez</td><td>10%</td><td>Salto brusco de dificuldade</td></tr>
+                      <tr><td><strong>Captura de Novo Pokémon</strong></td><td>5%</td><td>Adiciona um Pokémon temático ao time (até 6)</td></tr>
+                      <tr><td><strong>Evolução Biológica</strong></td><td>10% por slot</td><td>Cada Pokémon pode evoluir para o próximo estágio</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>O progresso é <strong>permanente e acumulativo</strong> entre sessões. Um treinador revencido 10 vezes pode ter +10 níveis e Pokémon completamente diferentes!</p>
+                <div class="example-card">
+                  <strong>Exemplo real:</strong> Você derrota o Ornitólogo Caetano com nível 18. Na décima revanche, seus Pokémon têm +10 níveis e um deles pode ter evoluído para a forma final.
+                </div>
+                <div class="quote-block">
+                  <p><em>"Meu {Pokémon} está mudando... evoluiu!"</em></p>
+                  <p><em>"Olha só! Capturei um novo amigo no caminho!"</em></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- DROPS DE ITENS -->
+            <div class="mechanic-section">
+              <div class="mechanic-header">
+                <span class="mechanic-icon">🎁</span>
+                <div>
+                  <h2>Drops de Itens pós-Revanche</h2>
+                  <p class="mechanic-tagline">Venceu? O treinador pode te dar um prêmio involuntário.</p>
+                </div>
+              </div>
+              <div class="mechanic-body">
+                <div class="mechanic-table-wrapper">
+                  <table class="mechanic-table">
+                    <thead><tr><th>Raridade</th><th>Chance</th><th>Exemplos</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="rarity rarity-rare">Raro</span></td><td>5%</td><td>Rare Candy, PP Up, Max Revive, Fósseis</td></tr>
+                      <tr><td><span class="rarity rarity-legendary">Muito Raro</span></td><td>1%</td><td><strong>Master Ball</strong>, PP Max, Ability Capsule, Ability Patch!</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="quote-block">
+                  <p><em>"Você me custou mais do que deveria. Esse item é a conta que estou pagando!"</em></p>
+                  <p><em>"Pegue essa porcaria e suma da minha frente! Você teve sorte desta vez..."</em></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- PRESENTES DE NPCs -->
+            <div class="mechanic-section">
+              <div class="mechanic-header">
+                <span class="mechanic-icon">✨</span>
+                <div>
+                  <h2>Presentes de NPCs no Mapa</h2>
+                  <p class="mechanic-tagline">NPCs comuns também podem ter presentes escondidos para você!</p>
+                </div>
+              </div>
+              <div class="mechanic-body">
+                <p>Ao entrar em qualquer mapa, há <strong>1% de chance por NPC</strong> de ele ter um presente. Um balão <code>?</code> azul piscando indica que há algo para coletar. O presente <strong>persiste</strong> até ser coletado!</p>
+                <div class="gift-grid">
+                  <div class="gift-card gift-common">
+                    <div class="gift-label">Comum</div>
+                    <p>Poção, Pokébola, Repelente, Bagas</p>
+                    <small>Falas bem-humoradas e autodepreciativas</small>
+                  </div>
+                  <div class="gift-card gift-uncommon">
+                    <div class="gift-label">Incomum</div>
+                    <p>Super Bola, Super Poção, Baga Sitrus</p>
+                    <small>Tom de surpresa</small>
+                  </div>
+                  <div class="gift-card gift-rare">
+                    <div class="gift-label">Raro</div>
+                    <p>Ultra Bola, Máx Poção, Restauração Total</p>
+                    <small>Falas de reconhecimento épico</small>
+                  </div>
+                  <div class="gift-card gift-legendary">
+                    <div class="gift-label">Lendário</div>
+                    <p>Rare Candy, <strong>Master Ball</strong>, PP Max</p>
+                    <small>Falas grandiosas e dramáticas</small>
+                  </div>
+                </div>
+                <div class="quote-block">
+                  <p><em>"Carreguei isso por anos esperando o treinador certo. Ainda não tenho certeza se é você. Prove!"</em></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- BATALHAS COOP -->
+            <div class="mechanic-section">
+              <div class="mechanic-header">
+                <span class="mechanic-icon">⚔️</span>
+                <div>
+                  <h2>Batalhas em Cooperativo (Coop)</h2>
+                  <p class="mechanic-tagline">Dois jogadores no mesmo mapa? Batalhas duplas automáticas!</p>
+                </div>
+              </div>
+              <div class="mechanic-body">
+                <p>Quando dois jogadores estão próximos (<strong>≤ 12 tiles</strong>), batalhas contra treinadores viram <strong>batalhas duplas cooperativas</strong>:</p>
+                <ul>
+                  <li>O jogo <strong>convida automaticamente</strong> o parceiro antes de iniciar</li>
+                  <li>Se aceitar → batalha dupla 2v2 com falas específicas do treinador para o duo</li>
+                  <li>Se recusar → batalha solo normal, e o treinador comenta a ausência do parceiro</li>
+                  <li>Convites podem ser desativados nas configurações individuais</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- ENVIO DE ITENS -->
+            <div class="mechanic-section">
+              <div class="mechanic-header">
+                <span class="mechanic-icon">📦</span>
+                <div>
+                  <h2>Envio de Itens entre Jogadores</h2>
+                  <p class="mechanic-tagline">Transfira itens da mochila direto para o parceiro.</p>
+                </div>
+              </div>
+              <div class="mechanic-body">
+                <p>Com dois jogadores conectados: Acesse a mochila → selecione um item → <strong>"Enviar para Parceiro"</strong>. O item é transferido instantaneamente!</p>
+              </div>
+            </div>
+
+            <!-- MENU MULTIPLAYER -->
+            <div class="mechanic-section">
+              <div class="mechanic-header">
+                <span class="mechanic-icon">📡</span>
+                <div>
+                  <h2>Menu Multiplayer (Tecla F7)</h2>
+                  <p class="mechanic-tagline">Todas as opções de conexão na palma da mão.</p>
+                </div>
+              </div>
+              <div class="mechanic-body">
+                <div class="mechanic-table-wrapper">
+                  <table class="mechanic-table">
+                    <thead><tr><th>Opção</th><th>Descrição</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Multiplayer — Abrir</strong></td><td>Cria um servidor e você vira o Host</td></tr>
+                      <tr><td><strong>Multiplayer — Entrar</strong></td><td>Escaneia a rede e lista servidores disponíveis</td></tr>
+                      <tr><td><strong>Digitar IP</strong></td><td>Conecta diretamente por IP (útil para VPN)</td></tr>
+                      <tr><td><strong>Trocar Personagem</strong></td><td>Muda seu sprite de treinador visível para todos</td></tr>
+                      <tr><td><strong>Mudar Nome</strong></td><td>Altera seu nome na sessão (apenas desconectado)</td></tr>
+                      <tr><td><strong>Desconectar</strong></td><td>Encerra a conexão atual</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- TROCAR PERSONAGEM -->
+            <div class="mechanic-section">
+              <div class="mechanic-header">
+                <span class="mechanic-icon">👤</span>
+                <div>
+                  <h2>Trocar Personagem / Mudar Nome</h2>
+                </div>
+              </div>
+              <div class="mechanic-body">
+                <ul>
+                  <li><strong>Trocar Personagem:</strong> Disponível a qualquer momento com preview ao vivo do sprite escolhido. A seleção persiste entre sessões.</li>
+                  <li><strong>Mudar Nome:</strong> Altera o nome que aparece acima do seu sprite para os outros jogadores. Se mudar enquanto conectado, precisa reconectar para que todos vejam.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- MODO TURBO -->
+            <div class="mechanic-section">
+              <div class="mechanic-header">
+                <span class="mechanic-icon">⚡</span>
+                <div>
+                  <h2>Modo Turbo</h2>
+                  <p class="mechanic-tagline">Três estágios de velocidade — Normal → 2× → 2.5×</p>
+                </div>
+              </div>
+              <div class="mechanic-body">
+                <ul>
+                  <li>Ativado com <strong>ALT</strong> (PC) ou botão auxiliar (mobile)</li>
+                  <li>Configurável: <em>Sempre</em> (overworld e batalhas) ou <em>Só Batalhas</em></li>
+                  <li>Em modo <strong>online</strong>, o turbo é automaticamente gerenciado para evitar dessincronias</li>
+                  <li>Em modo <strong>solo</strong>, funciona livremente sem restrições</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- REGRAS DE BATALHA -->
+            <div class="mechanic-section">
+              <div class="mechanic-header">
+                <span class="mechanic-icon">🔒</span>
+                <div>
+                  <h2>Regras de Batalha</h2>
+                </div>
+              </div>
+              <div class="mechanic-body">
+                <p><strong>Não é possível fugir de batalhas contra treinadores</strong> — assim como nos jogos originais da série.</p>
+              </div>
+            </div>
+
+            <!-- COMPATIBILIDADE -->
+            <div class="mechanic-section">
+              <div class="mechanic-header">
+                <span class="mechanic-icon">🌐</span>
+                <div>
+                  <h2>Compatibilidade</h2>
+                </div>
+              </div>
+              <div class="mechanic-body">
+                <div class="compat-grid">
+                  <div class="compat-card">
+                    <div class="compat-icon">🖥️</div>
+                    <strong>PC (Windows)</strong>
+                    <span class="compat-status compat-ok">✅ Completo</span>
+                  </div>
+                  <div class="compat-card">
+                    <div class="compat-icon">📱</div>
+                    <strong>JoiPlay (Android)</strong>
+                    <span class="compat-status compat-ok">✅ Com IP manual</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="footer-note">
+              <p>Pokémon Azul — Fangame PT-BR • Todas as mecânicas foram desenvolvidas do zero sobre o Pokémon Essentials.</p>
+            </div>
+
+            <!-- FINAL CALL TO ACTION (FUNNEL) -->
+            <div style="text-align: center; margin: 50px auto 30px; max-width: 600px;">
+              <h3 style="color: #1e293b; font-size: 1.5rem; margin-bottom: 20px;">Pronto para começar sua jornada?</h3>
+              <a href="./download.html" class="funnel-cta-btn">Baixar agora</a>
+              <p style="color: #64748b; font-size: 0.9rem; margin-top: 15px;">Compatível com PC e Android (JoiPlay)</p>
+            </div>
+          </article>
+        `;
+      }
+
+      function loadFeatureImages(maxCount, basePath) {
+        const base = basePath || './';
+        const absoluteBase = base.startsWith('/') ? base : '/';
+        const limit = maxCount || 20;
+        const loaders = Array.from({ length: limit }).map((_, index) => {
+          const i = index + 1;
+          return new Promise((resolve) => {
+            const img = new Image();
+            img.className = 'features-carousel-img';
+            img.alt = `Feature ${i}`;
+            img.onload = () => resolve({ ok: true, img });
+            img.onerror = () => {
+              if (img.dataset.fallbackTried === 'true') {
+                resolve({ ok: false, img });
+                return;
+              }
+              img.dataset.fallbackTried = 'true';
+              img.src = `${absoluteBase}features/${i}.png`;
+            };
+            img.src = `${base}features/${i}.png`;
+          });
+        });
+        return Promise.all(loaders).then(results => results.filter(r => r.ok).map(r => r.img));
+      }
+
+      async function resolveAssetsBase() {
+        const candidates = ['/', './public/', './', '/public/'];
+        for (const base of candidates) {
+          try {
+            const res = await fetch(`${base}images/logo.png`, { cache: 'no-store' });
+            if (res && res.ok) return base;
+          } catch (err) {
+          }
+        }
+        return './';
+      }
+
+      async function setupFeaturesImageCarousel() {
+        const features = document.getElementById('features');
+        if (!features) return;
+        if (features.dataset.carouselReady === 'true') return;
+        features.dataset.carouselReady = 'true';
+        const isDesktop = window.matchMedia('(min-width: 769px)').matches;
+        const container = document.createElement('div');
+        container.className = 'features-carousel-container';
+        const wrapper = document.createElement('div');
+        wrapper.id = 'features-image-carousel';
+        wrapper.appendChild(container);
+        features.innerHTML = '';
+        const hint = document.createElement('div');
+        hint.className = 'features-carousel-hint';
+        hint.textContent = 'Arraste para o lado';
+        if (!isDesktop) {
+          features.appendChild(hint);
+        }
+        features.appendChild(wrapper);
+        const images = await loadFeatureImages(30, features.dataset.assetsBase || './');
+        if (!images.length) return;
+        images.forEach((img, idx) => {
+          if (idx === 0) img.classList.add('active');
+          container.appendChild(img);
+        });
+        syncCarouselSize(container, images);
+        let currentIndex = 0;
+        const goToIndex = (index) => {
+          currentIndex = (index + images.length) % images.length;
+          images.forEach((img, idx) => {
+            img.classList.toggle('active', idx === currentIndex);
+          });
+          container.scrollTo({ left: currentIndex * container.clientWidth, behavior: 'smooth' });
+        };
+        if (images.length > 1) {
+          const prev = document.createElement('button');
+          prev.type = 'button';
+          prev.className = 'features-carousel-nav features-carousel-prev';
+          prev.setAttribute('aria-label', 'Anterior');
+          prev.textContent = '‹';
+          const next = document.createElement('button');
+          next.type = 'button';
+          next.className = 'features-carousel-nav features-carousel-next';
+          next.setAttribute('aria-label', 'Próximo');
+          next.textContent = '›';
+          wrapper.appendChild(prev);
+          wrapper.appendChild(next);
+          prev.addEventListener('click', () => goToIndex(currentIndex - 1));
+          next.addEventListener('click', () => goToIndex(currentIndex + 1));
+        }
+        let isDown = false;
+        let startX = 0;
+        let scrollLeft = 0;
+        container.addEventListener('pointerdown', (e) => {
+          if (isDesktop && e.pointerType === 'mouse') return;
+          isDown = true;
+          container.setPointerCapture(e.pointerId);
+          startX = e.pageX;
+          scrollLeft = container.scrollLeft;
+          container.classList.add('dragging');
+        });
+        container.addEventListener('pointerup', (e) => {
+          if (isDesktop && e.pointerType === 'mouse') return;
+          isDown = false;
+          container.releasePointerCapture(e.pointerId);
+          container.classList.remove('dragging');
+        });
+        container.addEventListener('pointerleave', () => {
+          isDown = false;
+          container.classList.remove('dragging');
+        });
+        container.addEventListener('pointermove', (e) => {
+          if (isDesktop && e.pointerType === 'mouse') return;
+          if (!isDown) return;
+          const x = e.pageX;
+          const walk = x - startX;
+          container.scrollLeft = scrollLeft - walk;
+        });
+      }
+
+      function appendGlobalStyles() {
+        const globalStyles = document.createElement('style');
+        globalStyles.textContent = `
+          #game-carousel {
+            width: 100%;
+            padding: 60px 0;
+            background: transparent;
+          }
+          .carousel-grid {
+            width: 85%;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+          }
+          .carousel-thumb {
+            display: block;
+            padding: 0;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            cursor: pointer;
+          }
+          .carousel-thumb img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            transition: transform 0.2s ease;
+          }
+          .carousel-thumb:hover img {
+            transform: scale(1.03);
+          }
+          .carousel-lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            padding: 24px;
+          }
+          .carousel-lightbox.open {
+            display: flex;
+          }
+          .carousel-lightbox-img {
+            max-width: min(1100px, 95vw);
+            max-height: 85vh;
+            width: auto;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 18px 60px rgba(0,0,0,0.45);
+            background: #000;
+            position: relative;
+          }
+          .carousel-lightbox-close {
+            position: fixed;
+            top: 8vh;
+            right: calc(50vw - min(1100px, 95vw) / 2 + 8px);
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            font-size: 28px;
+            line-height: 40px;
+            cursor: pointer;
+          }
+          #features-image-carousel {
+            width: 100%;
+            padding: 10px 0 0;
+            position: relative;
+          }
+          .features-carousel-container {
+            position: relative;
+            width: 85%;
+            max-width: 1000px;
+            height: auto;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+            background: #000;
+            display: flex;
+            gap: 0;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            cursor: grab;
+          }
+          .features-carousel-container::-webkit-scrollbar {
+            height: 0;
+          }
+          .features-carousel-container {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+          }
+          .features-carousel-container.dragging {
+            cursor: grabbing;
+          }
+          .features-carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            font-size: 28px;
+            line-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+          }
+          .features-carousel-prev {
+            left: 6%;
+          }
+          .features-carousel-next {
+            right: 6%;
+          }
+          .features-carousel-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            flex: 0 0 100%;
+            scroll-snap-align: start;
+          }
+          .features-carousel-hint {
+            text-align: center;
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 12px;
+          }
+          nav {
+          
+            padding: 10px 16px;
+            min-height: 0 !important;
+          }
+          nav img,
+          nav svg,
+          nav [class*="logo" i],
+          nav [alt*="logo" i],
+          nav [aria-label*="logo" i] {
+            display: none !important;
+          }
+          #discord-inline {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 24px 0;
+          }
+          #discord-inline a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+          }
+          #discord-inline img {
+            width: 490px;
+            height: 490px;
+            object-fit: contain;
+            transition: transform 0.2s ease;
+          }
+          #discord-inline a:hover img {
+            transform: scale(1.05);
+          }
+          .home-info-card {
+            background: rgb(255 255 255 / 0.86);
+            border-radius: 24px;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            padding: 42px;
+            margin: 0 auto;
+            max-width: 960px;
+            text-align: center;
+            color: #1f2937;
+          }
+          .home-info-card h1 {
+            font-size: 2.5rem;
+            color: #111;
+            margin-bottom: 10px;
+            font-weight: 700;
+          }
+          .home-info-card .subtitle {
+            font-size: 1.15rem;
+            color: #6b7280;
+            margin: 0 auto 36px;
+            max-width: 700px;
+          }
+          .home-info-card h2 {
+            color: #1d4ed8;
+            font-size: 1.5rem;
+            margin: 40px 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3b82f6;
+          }
+          .home-info-card h3 {
+            color: #1e40af;
+            font-size: 1.2rem;
+            margin: 26px 0 12px;
+          }
+          .home-info-card h4 {
+            color: #2563eb;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+          }
+          .home-info-card p {
+            margin: 0 auto 16px;
+            max-width: 760px;
+            line-height: 1.8;
+            color: #374151;
+          }
+          .home-info-card ul {
+            margin: 0 auto 20px;
+            padding-left: 22px;
+            max-width: 760px;
+            text-align: left;
+            color: #374151;
+          }
+          .home-info-card li {
+            margin-bottom: 12px;
+            line-height: 1.8;
+          }
+          .home-info-card strong {
+            color: #ea580c;
+          }
+          .home-info-card a {
+            color: #2563eb;
+            text-decoration: underline;
+          }
+          .home-info-card a:hover {
+            color: #1d4ed8;
+          }
+          .home-feature-card {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            margin: 20px auto;
+            max-width: 760px;
+          }
+
+          /* ===== UPDATE ANNOUNCEMENT STYLES ===== */
+          .update-announcement {
+            position: relative;
+            overflow: hidden;
+          }
+          .update-announcement::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed, #ec4899, #f59e0b);
+            background-size: 300% 100%;
+            animation: gradientShift 4s ease infinite;
+          }
+          @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+          }
+          .update-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 18px;
+            border-radius: 999px;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+            animation: badgePulse 2.5s ease-in-out infinite;
+          }
+          @keyframes badgePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+          }
+
+          /* Mechanic Sections */
+          .mechanic-section {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 28px;
+            margin: 28px auto;
+            max-width: 860px;
+            text-align: left;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+          }
+          .mechanic-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+          }
+          .mechanic-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 18px;
+          }
+          .mechanic-icon {
+            font-size: 2.2rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+          }
+          .mechanic-header h2 {
+            color: #1e293b;
+            font-size: 1.35rem;
+            margin: 0 0 6px;
+            padding: 0;
+            border: none;
+            text-align: left;
+          }
+          .mechanic-tagline {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin: 0 !important;
+            line-height: 1.5;
+          }
+          .mechanic-body {
+            color: #475569;
+            line-height: 1.75;
+          }
+          .mechanic-body p {
+            text-align: left;
+            max-width: 100%;
+            margin: 0 0 14px;
+          }
+          .mechanic-body ul {
+            text-align: left;
+            max-width: 100%;
+            padding-left: 20px;
+          }
+          .mechanic-body li {
+            margin-bottom: 8px;
+            line-height: 1.7;
+          }
+
+          /* Quote blocks */
+          .quote-block {
+            background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+            border-left: 4px solid #6366f1;
+            border-radius: 0 12px 12px 0;
+            padding: 16px 20px;
+            margin: 16px 0;
+          }
+          .quote-block p {
+            margin: 0 0 6px !important;
+            font-size: 0.95rem;
+            color: #4338ca;
+          }
+          .quote-block p:last-child {
+            margin-bottom: 0 !important;
+          }
+
+          /* Tables */
+          .mechanic-table-wrapper {
+            overflow-x: auto;
+            margin: 16px 0;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+          }
+          .mechanic-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+          }
+          .mechanic-table thead {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+          }
+          .mechanic-table th {
+            color: #fff;
+            font-weight: 600;
+            text-align: left;
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          }
+          .mechanic-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+          }
+          .mechanic-table tbody tr:last-child td {
+            border-bottom: none;
+          }
+          .mechanic-table tbody tr:hover {
+            background: #f8fafc;
+          }
+
+          /* Info pill */
+          .info-pill {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 1px solid #fbbf24;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 0.9rem;
+            color: #92400e;
+            font-weight: 500;
+            margin: 16px 0;
+            text-align: left;
+          }
+          .info-pill code {
+            background: rgba(146, 64, 14, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+          }
+
+          /* Example card */
+          .example-card {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            border: 1px solid #6ee7b7;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            font-size: 0.92rem;
+            color: #065f46;
+            text-align: left;
+          }
+
+          /* Rarity badges */
+          .rarity {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+          }
+          .rarity-rare {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: #1e40af;
+          }
+          .rarity-legendary {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #92400e;
+          }
+
+          /* Gift cards grid */
+          .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 18px 0;
+          }
+          .gift-card {
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            transition: transform 0.2s ease;
+          }
+          .gift-card:hover {
+            transform: translateY(-2px);
+          }
+          .gift-card p {
+            text-align: center !important;
+            font-size: 0.88rem;
+            margin: 6px 0 4px !important;
+          }
+          .gift-card small {
+            color: #64748b;
+            font-size: 0.78rem;
+            font-style: italic;
+          }
+          .gift-label {
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+          }
+          .gift-common {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+          }
+          .gift-common .gift-label { color: #64748b; }
+          .gift-uncommon {
+            background: #ecfdf5;
+            border: 1px solid #86efac;
+          }
+          .gift-uncommon .gift-label { color: #059669; }
+          .gift-rare {
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+          }
+          .gift-rare .gift-label { color: #2563eb; }
+          .gift-legendary {
+            background: linear-gradient(135deg, #fef9c3, #fef3c7);
+            border: 1px solid #fbbf24;
+          }
+          .gift-legendary .gift-label { color: #b45309; }
+
+          /* Compatibility grid */
+          .compat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin: 16px 0;
+          }
+          .compat-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+          }
+          .compat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+          }
+          .compat-icon {
+            font-size: 2rem;
+          }
+          .compat-card strong {
+            color: #1e293b !important;
+            font-size: 0.9rem;
+          }
+          .compat-status {
+            font-size: 0.82rem;
+            font-weight: 500;
+          }
+          .compat-ok {
+            color: #16a34a;
+          }
+
+          /* Footer note */
+          .footer-note {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid #e2e8f0;
+          }
+          .footer-note p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-style: italic;
+          }
+
+          /* Mobile responsiveness for new sections */
+          @media (max-width: 768px) {
+            .update-announcement {
+              padding: 24px 16px !important;
+            }
+            .mechanic-section {
+              padding: 18px 14px;
+              margin: 18px auto;
+            }
+            .mechanic-header {
+              flex-direction: column;
+              gap: 8px;
+            }
+            .mechanic-icon {
+              font-size: 1.8rem;
+            }
+            .mechanic-header h2 {
+              font-size: 1.15rem;
+            }
+            .gift-grid {
+              grid-template-columns: repeat(2, 1fr);
+              gap: 8px;
+            }
+            .gift-card {
+              padding: 12px 8px;
+            }
+            .compat-grid {
+              grid-template-columns: 1fr;
+              gap: 10px;
+            }
+            .mechanic-table th,
+            .mechanic-table td {
+              padding: 8px 10px;
+              font-size: 0.82rem;
+            }
+          }
+
+          /* New Funnel CTA Button */
+          .funnel-cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff !important;
+            text-decoration: none !important;
+            font-size: 1.4rem;
+            font-weight: 700;
+            padding: 18px 45px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+          }
+          .funnel-cta-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.5);
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+          }
+          .funnel-cta-btn:active {
+            transform: translateY(-1px);
+          }
+          @media (max-width: 640px) {
+            .funnel-cta-btn {
+              width: 100%;
+              padding: 15px 20px;
+              font-size: 1.2rem;
+            }
+          }
+          #features.features-carousel .features-carousel-wrapper {
+            position: relative;
+          }
+          #features.features-carousel .feature-logo {
+            width: 96px;
+            height: 96px;
+            object-fit: contain;
+            margin: 0 auto 12px;
+            display: block;
+          }
+          #download-gate {
+            max-width: 900px;
+            margin: 16px auto;
+            padding: 20px;
+            border-radius: 12px;
+            background: rgba(0,0,0,0.06);
+            text-align: center;
+          }
+          #download-gate .countdown {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 12px;
+          }
+          .download-ready-btn {
+            display: inline-block;
+            background: #0ea5e9;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+          }
+          .download-ready-btn:hover {
+            background: #0284c7;
+          }
+          .download-ready-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+          }
+          img[src*="logo.png"]:not(nav img) {
+            margin-top: 5rem;
+          }
+          nav img {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+            margin-top: 15px;
+          }
+          @media (max-width: 768px) {
+            .carousel-grid {
+              width: 95%;
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .features-carousel-container {
+              width: 95%;
+              background: transparent;
+            }
+            .features-carousel-nav {
+              display: none;
+            }
+            .features-carousel-img {
+              object-fit: cover;
+            }
+            #discord-inline img {
+              width: 490px;
+              height: 490px;
+            }
+          }
+          @media (min-width: 769px) {
+            .features-carousel-container {
+              cursor: default;
+            }
+            .features-carousel-container.dragging {
+              cursor: default;
+            }
+          }
+          @media (max-width: 640px) {
+            nav img {
+              height: 40px;
+              max-width: 140px;
+            }
+          }
+        `;
+        document.head.appendChild(globalStyles);
+      }
+
+        function updateDownloadAnchors() {
+          const links = Array.from(document.querySelectorAll('a, button'));
+          links.forEach(el => {
+            const text = (el.textContent || '').toLowerCase();
+            if (text.includes('download') || text.includes('baixar')) {
+              el.setAttribute('href', './download.html');
+            }
+          });
+        }
+
+        async function injectContent() {
+          await waitForReactContent();
+          const assetsBase = await resolveAssetsBase();
+
+          // Define core elements
+          const root = document.getElementById('root');
+          addTutorialNavLink();
+
+          // Remove unwanted sections to create a clean funnel
+          ['features', 'download', 'apoiar'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+          });
+
+          // Replace the "Sobre" section with our new mechanics announcement
+          replaceSobreSection();
+          
+          // Setup other features
+          setupFeaturesImageCarousel();
+          updateLogoImage(assetsBase);
+          updateDownloadAnchors();
+          hideModosSection();
+          reduceLargePaddings();
+
+          // Reveal page with a snap
+          setTimeout(() => {
+            if (root) {
+              root.classList.add('reveal-anim');
+            }
+            document.body.classList.add('ready');
+          }, 100);
+          
+          // Show sticky navbar on scroll
+          const stickyNav = document.getElementById('stickyNav');
+          if (stickyNav) {
+            window.addEventListener('scroll', () => {
+              if (window.scrollY > 100) {
+                stickyNav.classList.add('visible');
+              } else {
+                stickyNav.classList.remove('visible');
+              }
+            });
+          }
+          
+          // Clean up old React navbar if it appears
+          const checkAndRemoveOldNav = setInterval(() => {
+            if (root) {
+              const oldNav = root.querySelector('nav');
+              if (oldNav) {
+                oldNav.style.display = 'none';
+                clearInterval(checkAndRemoveOldNav);
+              }
+            }
+          }, 100);
+          setTimeout(() => clearInterval(checkAndRemoveOldNav), 5000);
+          
+          // Anchor scroll handling
+          if (window.location.hash) {
+            const targetId = window.location.hash.substring(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+              setTimeout(() => {
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 100);
+            }
+          }
+          
+          document.addEventListener('click', function(e) {
+            if (e.target.matches('a[href^="#"]')) {
+              e.preventDefault();
+              const targetId = e.target.getAttribute('href').substring(1);
+              const targetElement = document.getElementById(targetId);
+              if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            }
+          });
+        }
+
+        // Initialize
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', injectContent);
+        } else {
+          injectContent();
+        }
+    </script>
+  </body>
+</html>

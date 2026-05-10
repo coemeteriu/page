@@ -1,0 +1,15 @@
+[build]
+  publish = "."
+
+[header.values]
+  cache-control = "public, max-age=0, must-revalidate"
+
+[[redirects]]
+  from = "/download"
+  to = "/download.html"
+  status = 301
+
+[[redirects]]
+  from = "/download/"
+  to = "/download.html"
+  status = 301

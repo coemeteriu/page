@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Como Instalar - Pokémon Azul PT-BR</title>
+    <meta name="description" content="Aprenda como instalar e jogar Pokémon Azul no seu Android usando JoiPlay. Tutorial passo a passo completo." />
+    <meta property="og:title" content="Como Instalar - Pokémon Azul PT-BR" />
+    <meta property="og:description" content="Tutorial completo de instalação do Pokémon Azul no Android via JoiPlay." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #dbeafe 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+        overflow-y: scroll;
+        overflow-x: hidden;
+      }
+
+      .sticky-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 9999;
+      }
+
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 12px 24px;
+        background: #fff;
+        border-bottom: 1px solid #e5e7eb;
+        box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: #374151;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 8px 16px;
+        transition: all 0.15s;
+        border-radius: 8px;
+      }
+
+      .nav-link:hover {
+        color: #2563eb;
+        background: #f3f4f6;
+      }
+
+      .nav-link.active {
+        color: #2563eb;
+        background: #eff6ff;
+      }
+
+      .nav-text-short {
+        display: none;
+      }
+
+      .nav-btn {
+        color: #fff;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 8px 20px;
+        border-radius: 9999px;
+        transition: background 0.15s;
+      }
+
+      .nav-btn-download {
+        background: #2563eb;
+      }
+
+      .nav-btn-download:hover {
+        background: #1d4ed8;
+      }
+
+      .main-content {
+        padding-top: 80px;
+        min-height: 100vh;
+      }
+
+      .tutorial-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      .tutorial-card {
+        background: rgb(255 255 255 / 0.86);
+        border-radius: 1rem;
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        padding: 40px;
+      }
+
+      .tutorial-card h1 {
+        font-size: 2.2rem;
+        color: #111;
+        margin-bottom: 10px;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .tutorial-card .subtitle {
+        font-size: 1.2rem;
+        color: #6b7280;
+        text-align: center;
+        margin: 0 auto 40px;
+        max-width: 680px;
+      }
+
+      .tutorial-card .intro {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 30px;
+      }
+
+      .tutorial-card h2 {
+        color: #1d4ed8;
+        font-size: 1.5rem;
+        margin-top: 35px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #3b82f6;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .tutorial-card p {
+        color: #374151;
+        line-height: 1.8;
+        font-size: 1.05rem;
+        margin-bottom: 16px;
+      }
+
+      .tutorial-card ul,
+      .tutorial-card ol {
+        margin-bottom: 20px;
+        padding-left: 30px;
+        color: #374151;
+        line-height: 1.8;
+      }
+
+      .tutorial-card li {
+        margin-bottom: 10px;
+      }
+
+      .tutorial-card strong {
+        color: #111827;
+        font-weight: 600;
+      }
+
+      .tutorial-card a {
+        color: #2563eb;
+        text-decoration: underline;
+      }
+
+      .tutorial-card a:hover {
+        color: #1d4ed8;
+      }
+
+      .step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: #fff;
+        border-radius: 50%;
+        font-weight: bold;
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+
+      .note-box {
+        background: #fef3c7;
+        border-left: 4px solid #f59e0b;
+        padding: 16px 20px;
+        border-radius: 0 8px 8px 0;
+        margin: 20px 0;
+      }
+
+      .note-box strong {
+        color: #92400e;
+      }
+
+      .important-box {
+        background: #fee2e2;
+        border-left: 4px solid #ef4444;
+        padding: 16px 20px;
+        border-radius: 0 8px 8px 0;
+        margin: 20px 0;
+      }
+
+      .important-box strong {
+        color: #991b1b;
+      }
+
+      .community-footer {
+        background: #111827;
+        color: #fff;
+        padding: 48px 16px;
+        margin-top: 48px;
+      }
+
+      .community-footer-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+
+      .community-footer-top {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .community-footer-top h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+
+      .community-footer-top p {
+        color: #9ca3af;
+        margin: 0 auto 24px;
+        max-width: 720px;
+        line-height: 1.7;
+      }
+
+      .community-footer-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: #16a34a;
+        color: #fff;
+        text-decoration: none;
+        padding: 12px 32px;
+        border-radius: 12px;
+        font-weight: 700;
+        transition: background 0.2s ease;
+      }
+
+      .community-footer-btn:hover {
+        background: #15803d;
+      }
+
+      .community-footer-bottom {
+        border-top: 1px solid #1f2937;
+        padding-top: 32px;
+        text-align: center;
+        color: #9ca3af;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .community-footer-bottom p:first-child {
+        margin-bottom: 8px;
+      }
+
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 10px 16px;
+        }
+
+        .nav-links {
+          gap: 8px;
+        }
+
+        .nav-link,
+        .nav-btn {
+          padding: 6px 12px;
+          font-size: 12px;
+        }
+
+        .nav-text-full {
+          display: none;
+        }
+
+        .nav-text-short {
+          display: inline;
+        }
+
+        .tutorial-card {
+          padding: 24px;
+        }
+
+        .tutorial-card h1 {
+          font-size: 1.8rem;
+        }
+
+        .main-content {
+          padding-top: 70px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sticky-nav">
+      <nav class="navbar">
+        <div class="nav-links">
+          <a href="./index.html" class="nav-link">Início</a>
+          <a href="./tutorial.html" class="nav-link active">
+            <span class="nav-text-full">Como Instalar</span>
+            <span class="nav-text-short">Tutorial</span>
+          </a>
+          <a href="./wiki.html" class="nav-link">Wiki</a>
+          <a href="./download.html" class="nav-btn nav-btn-download">Download</a>
+        </div>
+      </nav>
+    </div>
+
+    <main class="main-content">
+      <div class="tutorial-container">
+        <article class="tutorial-card">
+          <h1>Como Jogar Pokémon Azul no Android</h1>
+          <p class="subtitle">Via JoiPlay - Tutorial Passo a Passo</p>
+
+          <div class="intro">
+            <p>Para jogar Pokémon Azul diretamente no seu celular ou tablet Android, utilizaremos o emulador JoiPlay, que é otimizado para rodar jogos desenvolvidos na engine RPG Maker XP.</p>
+            <p>Siga o passo a passo abaixo para realizar a instalação e configuração corretamente.</p>
+          </div>
+
+          <h2><span class="step-number">1</span>Downloads Necessários</h2>
+          <p>Para que o jogo rode de forma fluida e sem erros, você precisará de dois aplicativos instalados no seu dispositivo.</p>
+          <p>Você precisará baixar e instalar:</p>
+          <ul>
+            <li><strong>JoiPlay</strong> - O emulador principal.</li>
+            <li><strong>JoiPlay RPG Maker Plugin</strong> - O motor necessário para ler os arquivos do jogo.</li>
+          </ul>
+          <div class="note-box">
+            <strong>Nota técnica:</strong> Recomenda-se sempre usar as versões mais recentes. Caso prefira baixar as versões oficiais diretamente dos desenvolvedores, você pode encontrá-las gratuitamente no <a href="https://www.patreon.com/joiplay" target="_blank" rel="noreferrer">Patreon Oficial do JoiPlay</a>.
+          </div>
+
+          <h2><span class="step-number">2</span>Preparando os Arquivos do Jogo</h2>
+          <p>Baixe o arquivo comprimido do Pokémon Azul disponibilizado aqui no site.</p>
+          <p>Utilize um gerenciador de arquivos, como o ZArchiver ou o nativo do seu celular, para extrair a pasta completa do jogo no armazenamento interno do seu dispositivo.</p>
+          <div class="important-box">
+            <strong>Atenção:</strong> O JoiPlay não consegue ler o jogo se ele estiver compactado. Certifique-se de que a pasta foi extraída e que o arquivo <strong>Game.exe</strong> está visível dentro dela.
+          </div>
+
+          <h2><span class="step-number">3</span>Adicionando o Jogo ao Emulador</h2>
+          <p>Abra o aplicativo JoiPlay. Ao iniciar pela primeira vez, ele solicitará permissões de acesso ao armazenamento do dispositivo. Aceite-as para que ele possa ler a pasta do jogo e salvar seu progresso.</p>
+          <p>Na tela inicial do JoiPlay, toque no botão <strong>+</strong> e selecione a opção <strong>Add Game</strong>.</p>
+          <p>Na janela de configuração, preencha as informações assim:</p>
+          <ul>
+            <li><strong>Executable File:</strong> Toque em Choose, navegue até a pasta onde você extraiu Pokémon Azul e selecione o arquivo <strong>Game.exe</strong>.</li>
+            <li><strong>Game Name:</strong> Digite Pokémon Azul.</li>
+            <li><strong>Version:</strong> Digite a versão atual do patch.</li>
+            <li><strong>Icon (Opcional):</strong> Você pode selecionar uma imagem da sua galeria para servir de ícone do jogo na biblioteca do emulador.</li>
+          </ul>
+          <p>Toque no botão verde <strong>Add</strong> no final da tela para concluir.</p>
+
+          <h2><span class="step-number">4</span>Executando o Jogo</h2>
+          <p>Pokémon Azul agora aparecerá na biblioteca principal do seu JoiPlay. Toque no ícone para iniciar.</p>
+          <div class="note-box">
+            <strong>Importante:</strong> No primeiro carregamento, a tela pode ficar preta por alguns instantes. Isso é normal, pois o emulador está extraindo os mapas e carregando os assets para o cache.
+          </div>
+          <p>Caso surja um aviso pop-up perguntando sobre a necessidade de instalar o RTP, você pode selecionar a opção para ignorar. Pokémon Azul já possui os gráficos e áudios embutidos na pasta.</p>
+          <p><strong>Pronto!</strong> A tela de título aparecerá e os controles virtuais serão ativados automaticamente na sua tela.</p>
+        </article>
+      </div>
+    </main>
+    <footer class="community-footer">
+      <div class="community-footer-inner">
+        <div class="community-footer-top">
+          <h3>Comunidade e Suporte</h3>
+          <p>Achou algum texto fugitivo? Quer trocar ideias? Chama no WhatsApp!</p>
+          <a href="https://wa.me/5521996142126" target="_blank" rel="noopener noreferrer" class="community-footer-btn">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 3C9.383 3 4 8.053 4 14.27c0 2.58.93 4.958 2.493 6.839L5 29l8.24-1.487A12.43 12.43 0 0 0 16 25.54c6.617 0 12-5.053 12-11.27S22.617 3 16 3Z" fill="#fff" opacity="0.15"></path>
+              <path d="M16 4.75c-5.667 0-10.25 4.327-10.25 9.52 0 2.312.923 4.44 2.458 6.078l-1.02 5.048 5.246-.95a10.8 10.8 0 0 0 3.566.6c5.667 0 10.25-4.327 10.25-9.52S21.667 4.75 16 4.75Z" fill="#fff"></path>
+              <path d="M21.34 18.78c-.23.65-1.14 1.2-1.87 1.36-.5.1-1.14.18-3.66-.72-3.06-1.1-5.04-3.78-5.19-3.98-.14-.2-1.23-1.58-1.23-3.01 0-1.43.78-2.13 1.06-2.42.27-.28.6-.35.8-.35h.57c.18 0 .43-.06.67.5.24.56.82 1.92.89 2.06.07.14.11.31.02.5-.09.2-.14.31-.27.48-.14.17-.29.38-.41.51-.14.14-.29.29-.12.57.17.28.76 1.2 1.62 1.94 1.11.96 2.04 1.26 2.32 1.4.28.14.45.12.62-.07.17-.2.71-.8.9-1.07.19-.27.38-.22.64-.13.26.1 1.64.74 1.92.88.28.14.46.2.53.31.07.11.07.63-.16 1.28Z" fill="#16a34a"></path>
+            </svg>
+            Contate-me
+          </a>
+        </div>
+        <div class="community-footer-bottom">
+          <p><strong>Aviso Legal:</strong> O jogo original foi criado por EricLostie. Apenas a localização para PT-BR foi feita por nossa equipe.</p>
+          <p>Pokémon é uma marca registrada da Nintendo/Creatures Inc./Game Freak. Este é um projeto de fãs, feito de fãs para fãs, sem fins lucrativos.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

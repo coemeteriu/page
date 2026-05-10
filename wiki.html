@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wiki - Pokémon Azul PT-BR</title>
+    <meta name="description" content="Wiki oficial do Pokémon Azul PT-BR. Tudo sobre mecânicas, itens, modo cooperativo e tutoriais." />
+    
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --secondary: #7c3aed;
+        --bg-gradient: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #dbeafe 100%);
+        --glass-bg: rgba(255, 255, 255, 0.86);
+        --text-main: #374151;
+        --text-dark: #111827;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg-gradient);
+        background-attachment: fixed;
+        min-height: 100vh;
+        color: var(--text-main);
+        overflow-x: hidden;
+      }
+
+      /* Navbar */
+      .sticky-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: flex-end;
+        padding: 12px 24px;
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--text-main);
+        font-weight: 500;
+        transition: color 0.2s;
+        font-size: 14px;
+      }
+
+      .nav-link:hover, .nav-link.active {
+        color: var(--primary);
+        background: rgba(37, 99, 235, 0.08);
+      }
+
+      .nav-text-short {
+        display: none;
+      }
+
+      .nav-btn {
+        padding: 8px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.2s;
+      }
+
+      .nav-btn-download {
+        background: var(--primary);
+        color: white;
+      }
+
+      .nav-btn-download:hover {
+        background: var(--primary-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+      }
+
+      /* Layout */
+      .wiki-container {
+        display: flex;
+        max-width: 1400px;
+        margin: 80px auto 40px;
+        padding: 0 20px;
+        gap: 30px;
+      }
+
+      /* Sidebar */
+      .wiki-sidebar {
+        width: 280px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 90px;
+        height: calc(100vh - 120px);
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        padding: 24px;
+        overflow-y: auto;
+      }
+
+      .sidebar-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .sidebar-nav {
+        list-style: none;
+      }
+
+      .sidebar-item {
+        margin-bottom: 8px;
+      }
+
+      .sidebar-link {
+        display: block;
+        padding: 10px 16px;
+        text-decoration: none;
+        color: var(--text-main);
+        border-radius: 10px;
+        transition: all 0.2s;
+        font-size: 15px;
+      }
+
+      .sidebar-link:hover {
+        background: rgba(37, 99, 235, 0.08);
+        color: var(--primary);
+        padding-left: 20px;
+      }
+
+      .sidebar-link.active {
+        background: var(--primary);
+        color: white;
+        font-weight: 600;
+      }
+
+      /* Content Area */
+      .wiki-content {
+        flex-grow: 1;
+        min-width: 0;
+      }
+
+      .wiki-body {
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        padding: 40px;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        overflow-x: auto;
+      }
+
+      /* Markdown Styles */
+      .wiki-body h1 { font-size: 2.2rem; color: var(--text-dark); margin-bottom: 1.5rem; border-bottom: 2px solid rgba(37, 99, 235, 0.1); padding-bottom: 10px; }
+      .wiki-body h2 { font-size: 1.6rem; color: var(--text-dark); margin: 2rem 0 1rem; }
+      .wiki-body p { line-height: 1.7; margin-bottom: 1.2rem; }
+      .wiki-body ul, .wiki-body ol { margin-bottom: 1.2rem; padding-left: 20px; }
+      .wiki-body li { margin-bottom: 8px; }
+      
+      /* Table Style */
+      .wiki-body table { 
+        width: 100%; 
+        border-collapse: separate; 
+        border-spacing: 0; 
+        margin: 20px 0; 
+        border-radius: 12px; 
+        overflow: hidden; 
+        border: 1px solid rgba(0,0,0,0.05);
+        display: table;
+      }
+      .wiki-body th { background: rgba(37, 99, 235, 0.05); color: var(--primary); text-align: left; padding: 12px 16px; font-weight: 600; }
+      .wiki-body td { padding: 12px 16px; border-top: 1px solid rgba(0,0,0,0.05); background: rgba(255,255,255,0.4); }
+      .wiki-body tr:hover td { background: rgba(255,255,255,0.7); }
+
+      /* Sprite Icons */
+      .sprite-icon {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+        image-rendering: pixelated;
+        vertical-align: middle;
+      }
+
+      /* Loading Animation */
+      #loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255,255,255,0.8);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        backdrop-filter: blur(4px);
+        transition: opacity 0.3s;
+      }
+
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid rgba(37, 99, 235, 0.1);
+        border-left-color: var(--primary);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      /* Mobile Support */
+      @media (max-width: 900px) {
+        .nav-text-full {
+          display: none;
+        }
+        
+        .nav-text-short {
+          display: inline;
+        }
+
+        .wiki-container { flex-direction: column; margin-top: 70px; }
+        .wiki-sidebar { 
+          width: 100%; position: static; height: auto; 
+          border-right: none; border-bottom: 1px solid rgba(0,0,0,0.05);
+          padding: 12px;
+        }
+        .sidebar-title { display: none; }
+        .sidebar-nav { 
+          display: flex; flex-direction: row; gap: 8px; 
+          overflow-x: auto; padding-bottom: 4px;
+        }
+        .sidebar-item { margin: 0; flex: 1; min-width: 120px; }
+        .sidebar-link { text-align: center; font-size: 13px; padding: 12px 8px; }
+        .wiki-body { padding: 20px; }
+
+        /* Mobile Table to Card Transformation */
+        .wiki-body table, .wiki-body thead, .wiki-body tbody, .wiki-body th, .wiki-body td, .wiki-body tr { 
+          display: block; 
+        }
+        .wiki-body thead tr { 
+          position: absolute; top: -9999px; left: -9999px; 
+        }
+        .wiki-body tr {
+          background: #fff;
+          border: 1px solid rgba(0,0,0,0.08);
+          border-radius: 16px;
+          margin-bottom: 16px;
+          padding: 16px;
+          position: relative;
+          box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .wiki-body td { 
+          border: none;
+          padding: 0;
+          margin-bottom: 8px;
+          background: transparent !important;
+        }
+        /* Item Name and Sprite (Top) */
+        .wiki-body td:nth-of-type(1) { 
+          display: inline-block;
+          vertical-align: middle;
+          margin-right: 8px;
+        }
+        .wiki-body td:nth-of-type(2) { 
+          display: inline-block;
+          font-weight: 700;
+          font-size: 16px;
+          color: var(--text-dark);
+          vertical-align: middle;
+        }
+        /* Price (Floating Badge) */
+        .wiki-body td:nth-of-type(3) {
+          position: absolute;
+          top: 16px;
+          right: 16px;
+          background: rgba(34, 197, 94, 0.1) !important;
+          color: #16a34a;
+          padding: 4px 10px;
+          border-radius: 8px;
+          font-size: 12px;
+          font-weight: 700;
+          margin: 0;
+        }
+        /* Description */
+        .wiki-body td:nth-of-type(4) {
+          display: block;
+          font-size: 14px;
+          color: #4b5563;
+          margin-top: 8px;
+          line-height: 1.5;
+          border-top: 1px solid rgba(0,0,0,0.05);
+          padding-top: 8px;
+        }
+      }
+      /* Badges */
+      .badge {
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+      .badge-soon {
+        background: rgba(34, 197, 94, 0.1);
+        color: #16a34a;
+        border: 1px solid rgba(34, 197, 94, 0.4);
+        border-radius: 20px;
+        box-shadow: 0 0 8px rgba(34, 197, 94, 0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loading-overlay">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="sticky-nav">
+      <nav class="navbar">
+        <div class="nav-links">
+          <a href="./index.html" class="nav-link">Início</a>
+          <a href="./tutorial.html" class="nav-link">
+            <span class="nav-text-full">Como Instalar</span>
+            <span class="nav-text-short">Tutorial</span>
+          </a>
+          <a href="./wiki.html" class="nav-link active">Wiki</a>
+          <a href="./download.html" class="nav-btn nav-btn-download">Download</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wiki-container">
+      <aside class="wiki-sidebar">
+        <div class="sidebar-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          Menu Wiki
+        </div>
+        <ul class="sidebar-nav">
+          <li class="sidebar-item"><a href="#mecanicas" class="sidebar-link active" data-file="mecanicas.md">Mecânicas</a></li>
+          <li class="sidebar-item"><a href="#itens" class="sidebar-link" data-file="itens.md">Lista de Itens</a></li>
+          <li class="sidebar-item"><a href="#coop" class="sidebar-link" data-file="coop.md">Modo Co-op <span class="badge badge-soon">Em breve</span></a></li>
+        </ul>
+      </aside>
+
+      <main class="wiki-content">
+        <article id="wiki-render" class="wiki-body">
+          <!-- Content injected here -->
+        </article>
+      </main>
+    </div>
+
+    <script>
+      const wikiRender = document.getElementById('wiki-render');
+      const sidebarLinks = document.querySelectorAll('.sidebar-link');
+      const loadingOverlay = document.getElementById('loading-overlay');
+
+      // Configure marked.js to handle sprite paths automatically
+      const renderer = new marked.Renderer();
+      
+      renderer.image = (href, title, text) => {
+        // Handle newer marked.js where args are passed differently
+        let actualHref = typeof href === 'object' ? href.href : href;
+        let actualText = typeof href === 'object' ? href.text : text;
+        let actualTitle = typeof href === 'object' ? href.title : title;
+
+        if (actualHref && actualHref.includes('sprites/')) {
+          // Normalize path to wiki/sprites/filename.png
+          let finalPath = actualHref;
+          if (!actualHref.startsWith('wiki/')) {
+            finalPath = 'wiki/' + actualHref.replace(/^(\.\/|\/)/, '');
+          }
+          
+          return `<img src="${finalPath}" alt="${actualText || ''}" title="${actualTitle || ''}" class="sprite-icon" onerror="this.src='wiki/sprites/000.png'; console.warn('Sprite não encontrado:', this.src)">`;
+        }
+        
+        return `<img src="${actualHref}" alt="${actualText || ''}">`;
+      };
+
+      marked.setOptions({
+        renderer: renderer,
+        breaks: true,
+        gfm: true
+      });
+
+      async function loadWikiPage(fileName) {
+        loadingOverlay.style.opacity = '1';
+        loadingOverlay.style.display = 'flex';
+        
+        try {
+          const response = await fetch(`wiki/${fileName}`);
+          if (!response.ok) throw new Error('Falha ao carregar arquivo');
+          
+          let content = await response.text();
+          
+          // Fix relative links in markdown (e.g. [Link](mecanicas.md) -> #mecanicas)
+          content = content.replace(/\[([^\]]+)\]\(([^)]+)\.md\)/g, '[$1](#$2)');
+          
+          wikiRender.innerHTML = marked.parse(content);
+          
+          // Smooth scroll to top
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          wikiRender.innerHTML = `<h1>Erro</h1><p>Não foi possível carregar a página: ${fileName}</p>`;
+          console.error(err);
+        } finally {
+          setTimeout(() => {
+            loadingOverlay.style.opacity = '0';
+            setTimeout(() => loadingOverlay.style.display = 'none', 300);
+          }, 500);
+        }
+      }
+
+      function handleRouting() {
+        const hash = window.location.hash.substring(1) || 'mecanicas';
+        const activeLink = document.querySelector(`.sidebar-link[href="#${hash}"]`);
+        
+        if (activeLink) {
+          sidebarLinks.forEach(l => l.classList.remove('active'));
+          activeLink.classList.add('active');
+          loadWikiPage(activeLink.dataset.file);
+        } else {
+          // Fallback to mecanicas
+          loadWikiPage('mecanicas.md');
+        }
+      }
+
+      window.addEventListener('hashchange', handleRouting);
+      window.addEventListener('DOMContentLoaded', handleRouting);
+    </script>
+  </body>
+</html>

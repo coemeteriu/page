@@ -1,0 +1,3 @@
+# Netlify Redirects
+/download    /download.html    301
+/download/   /download.html    301
